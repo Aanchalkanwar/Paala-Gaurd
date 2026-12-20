@@ -1,0 +1,251 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Never @import a remote URL: web fonts are loaded
+ * with a <link> in src/routes/__root.tsx and named in the --font-* tokens below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Paala Guard design system: earthy greens on cream, frost blue for weather, orange/red for risk. */
+
+@theme inline {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+  --radius-4xl: calc(var(--radius) + 20px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-cream: var(--cream);
+  --color-beige: var(--beige);
+  --color-frost: var(--frost);
+  --color-frost-soft: var(--frost-soft);
+  --color-frost-ink: var(--frost-ink);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-ink: var(--warning-ink);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-ink: var(--danger-ink);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Brand palette */
+  --forest: oklch(0.383 0.07 145.2); /* #294D2B */
+  --forest-deep: oklch(0.312 0.051 148.7); /* #1D3822 */
+  --leaf: oklch(0.63 0.088 129.6); /* #78945A */
+  --leaf-soft: oklch(0.94 0.035 128);
+  --cream: oklch(0.971 0.012 101.5); /* #F7F6ED */
+  --beige: oklch(0.947 0.015 102.5); /* #EFEEE3 */
+  --frost: oklch(0.858 0.061 232.6); /* #A9D8F2 */
+  --frost-soft: oklch(0.95 0.025 232);
+  --frost-ink: oklch(0.42 0.075 238);
+  --warning: oklch(0.785 0.129 63.9); /* #F2A65A */
+  --warning-soft: oklch(0.955 0.04 70);
+  --warning-ink: oklch(0.47 0.11 55);
+  --danger: oklch(0.632 0.159 28.4); /* #D95D50 */
+  --danger-soft: oklch(0.95 0.03 28);
+  --danger-ink: oklch(0.47 0.15 28);
+  --sun: oklch(0.86 0.13 88);
+  --sun-soft: oklch(0.96 0.05 92);
+
+  --background: var(--cream);
+  --foreground: oklch(0.305 0.029 144.8); /* #263326 */
+  --card: oklch(0.995 0.004 100);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.995 0.004 100);
+  --popover-foreground: var(--foreground);
+  --primary: var(--forest);
+  --primary-foreground: var(--cream);
+  --secondary: var(--beige);
+  --secondary-foreground: var(--forest-deep);
+  --muted: var(--beige);
+  --muted-foreground: oklch(0.48 0.028 140);
+  --accent: var(--leaf-soft);
+  --accent-foreground: var(--forest-deep);
+  --destructive: var(--danger);
+  --destructive-foreground: oklch(0.99 0.005 100);
+  --border: oklch(0.9 0.018 105);
+  --input: oklch(0.88 0.02 105);
+  --ring: var(--leaf);
+  --chart-1: var(--danger);
+  --chart-2: var(--leaf);
+  --chart-3: var(--frost-ink);
+  --chart-4: var(--warning);
+  --chart-5: var(--forest);
+  --sidebar: var(--forest-deep);
+  --sidebar-foreground: oklch(0.93 0.02 110);
+  --sidebar-primary: var(--leaf);
+  --sidebar-primary-foreground: var(--forest-deep);
+  --sidebar-accent: oklch(0.38 0.055 147);
+  --sidebar-accent-foreground: var(--cream);
+  --sidebar-border: oklch(0.4 0.05 147);
+  --sidebar-ring: var(--leaf);
+
+  --shadow-soft: 0 1px 2px oklch(0.312 0.051 148.7 / 0.04), 0 8px 24px -12px oklch(0.312 0.051 148.7 / 0.12);
+  --shadow-lift: 0 2px 4px oklch(0.312 0.051 148.7 / 0.05), 0 20px 40px -18px oklch(0.312 0.051 148.7 / 0.28);
+
+  --gradient-frost-night: linear-gradient(140deg, var(--forest-deep) 0%, var(--forest) 55%, oklch(0.45 0.07 200) 130%);
+  --gradient-wx-sunny: linear-gradient(160deg, var(--sun-soft), oklch(0.93 0.08 80));
+  --gradient-wx-cloudy: linear-gradient(160deg, oklch(0.97 0.006 240), oklch(0.91 0.012 240));
+  --gradient-wx-rainy: linear-gradient(160deg, var(--frost-soft), oklch(0.85 0.05 250));
+  --gradient-wx-cold: linear-gradient(160deg, oklch(0.97 0.02 220), var(--frost));
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Standard raised card used across the app. */
+@utility surface {
+  border-radius: var(--radius-3xl);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-soft);
+}
+
+@utility surface-hover {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+@utility bg-frost-night {
+  background-image: var(--gradient-frost-night);
+}
+
+@utility wx-sunny {
+  background-image: var(--gradient-wx-sunny);
+}
+@utility wx-cloudy {
+  background-image: var(--gradient-wx-cloudy);
+}
+@utility wx-rainy {
+  background-image: var(--gradient-wx-rainy);
+}
+@utility wx-cold {
+  background-image: var(--gradient-wx-cold);
+}
+
+@utility eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 45%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@utility pulse-ring {
+  animation: pulse-ring 1.6s ease-out infinite;
+}
+
+/* Leaflet map pins */
+.farm-pin {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 3px solid var(--card);
+  box-shadow: 0 6px 14px -4px oklch(0.312 0.051 148.7 / 0.5);
+  background: var(--pin-color, var(--leaf));
+}
+.farm-pin::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.farm-pin.is-selected {
+  width: 38px;
+  height: 38px;
+}
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--beige);
+  z-index: 0;
+}
