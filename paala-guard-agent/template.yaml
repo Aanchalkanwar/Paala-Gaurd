@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Parameters:
+  AgentApiKey: {Type: String, NoEcho: true}
+  SupabaseUrl: {Type: String}
+  SupabaseServiceRoleKey: {Type: String, NoEcho: true}
+  GeminiApiKey: {Type: String, NoEcho: true}
+Resources:
+  Agent:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: .
+      Handler: app.main.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      MemorySize: 512
+      Timeout: 29
+      Environment:
+        Variables:
+          AGENT_API_KEY: !Ref AgentApiKey
+          SUPABASE_URL: !Ref SupabaseUrl
+          SUPABASE_SERVICE_ROLE_KEY: !Ref SupabaseServiceRoleKey
+          GEMINI_API_KEY: !Ref GeminiApiKey
+      Events:
+        Api:
+          Type: HttpApi
+Outputs:
+  Url:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
